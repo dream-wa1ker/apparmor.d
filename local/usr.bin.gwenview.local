@@ -1,13 +1,11 @@
 # Home directory discovery.
 owner @{desktop_home}/ r,
+owner @{desktop_home}/**/ r,
 
-# Image directory discovery.
-owner @{desktop_home}/{Pictures,Downloads}/{,**/} r,
+# Read supported images anywhere under home.
+owner @{desktop_home}/**.@{gv_image} r,
 
-# Downloaded images.
-owner @{desktop_home}/Downloads/**.@{gv_image} r,
-
-# Personal images and temporary replacements.
+# Image editing restricted to Pictures.
 owner @{desktop_home}/Pictures/**.@{gv_image}{,.@{gv_tmp}} rw,
 
 # Qt anonymous temporary files.
