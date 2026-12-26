@@ -1,0 +1,5 @@
+# Block dynamically loaded Qt image decoders by default.
+priority=10 audit deny /usr/lib/qt6/plugins/imageformats/*.so mr,
+
+# Permit selected image decoders.
+priority=20 /usr/lib/qt6/plugins/imageformats/libq{avif6,gif,jpeg,svg,webp}.so mr,

@@ -13,3 +13,9 @@ owner "@{desktop_home}/Pictures/{,**/}#[0-9]*" rw,
 
 # Atomic image saves.
 owner link subset @{desktop_home}/Pictures/**.@{gv_image}{,.@{gv_tmp}} -> "@{desktop_home}/Pictures/{,**/}#[0-9]*",
+
+# Trash supported images.
+owner @{desktop_home}/.local/share/Trash/files/*.@{gv_image} rw,
+
+# Trash metadata and restoration information.
+owner @{desktop_home}/.local/share/Trash/info/*.@{gv_image}.trashinfo rw,
