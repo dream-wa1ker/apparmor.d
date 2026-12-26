@@ -47,3 +47,6 @@ owner link subset @{desktop_home}/.local/share/gwenview/recentfolders/gvhistory@
 
 # KDE global configuration locking.
 owner @{desktop_home}/.config/kdeglobals.lock{,.rmlock*} rwk,
+
+# KDE trash configuration locking.
+owner @{desktop_home}/.config/trashrc.lock{,.rmlock*} rwk,
