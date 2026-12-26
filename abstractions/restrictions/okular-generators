@@ -1,0 +1,5 @@
+# Block all Okular document generators by default.
+priority=10 deny /usr/lib/qt6/plugins/okular_generators/** mr,
+
+# Explicitly permit selected document generators.
+priority=20 /usr/lib/qt6/plugins/okular_generators/okularGenerator_{poppler,epub,djvu,xps,dvi}.so mr,

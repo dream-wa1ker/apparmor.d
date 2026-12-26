@@ -4,15 +4,21 @@ owner @{desktop_home}/ r,
 # Shared academic documents.
 /mnt/shared/ r,
 /mnt/shared/{dochub,snu}/{,**/} r,
+
 owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF] rw,
 owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF].part rw,
+owner /mnt/shared/{dochub,snu}/**.@{okular_readonly} r,
 
 # Personal documents.
 owner @{desktop_home}/Documents/{,**/} r,
+
 owner @{desktop_home}/Documents/**.[pP][dD][fF] rw,
 owner @{desktop_home}/Documents/**.[pP][dD][fF].part rw,
+owner @{desktop_home}/Documents/**.@{okular_readonly} r,
 
-# Downloaded PDFs.
+# Downloaded documents.
 owner @{desktop_home}/Downloads/{,**/} r,
+
 owner @{desktop_home}/Downloads/**.[pP][dD][fF] r,
 owner @{desktop_home}/Downloads/**.[pP][dD][fF].part rw,
+owner @{desktop_home}/Downloads/**.@{okular_readonly} r,

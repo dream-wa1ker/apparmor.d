@@ -1,5 +1,7 @@
 abi <abi/5.0>,
 include <tunables/global>
+include <tunables/okular>
+
 
 profile usr.bin.okular.local /usr/bin/okular flags=(mediate_deleted) {
 
@@ -34,6 +36,7 @@ profile usr.bin.okular.local /usr/bin/okular flags=(mediate_deleted) {
     # Restrictions
     include <abstractions/restrictions/desktop-sensitive>
     include <abstractions/restrictions/no-internet>
+    include <abstractions/restrictions/okular-generators>
 
     # Personal policy
     include if exists <local/usr.bin.okular.local>

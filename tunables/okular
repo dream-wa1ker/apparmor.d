@@ -1,0 +1,6 @@
+# Read-only document extensions.
+@{okular_readonly} = [eE][pP][uU][bB]
+@{okular_readonly} += [dD][jJ][vV]{,[uU]}
+@{okular_readonly} += [xX][pP][sS]
+@{okular_readonly} += [oO][xX][pP][sS]
+@{okular_readonly} += [dD][vV][iI]
