@@ -14,14 +14,8 @@ profile usr.bin.mpv.local /usr/bin/mpv flags=(mediate_deleted) {
 
     include if exists <local/usr.bin.mpv.local>
 
-    # optional compactiblity layer, though not required if not using ALSA
-    # PulseAudio compatibility directory and socket
-    owner @{desktop_run}/pulse/ rw,
-    owner @{desktop_run}/pulse/native rw,
-    owner @{desktop_run}/.config/pulse/cookie rk,
-
     # ALSA control device
-    /dev/snd/controlC0 r,
+    /dev/snd/controlC0 rw,
 
     # DMI Card Vendor Identification (optional)
     /sys/devices/virtual/dmi/id/{product_name,sys_vendor,board_vendor,bios_vendor} r,
@@ -41,4 +35,19 @@ profile usr.bin.mpv.local /usr/bin/mpv flags=(mediate_deleted) {
     # Read access to shared memory
     /dev/shm/ r,
 
+    /usr/bin/gio Cx -> gio-edit,
+
+    profile gio-edit {
+        include <abstractions/base/runtime>
+        include <abstractions/restrictions/no-internet>
+
+        /usr/bin/gio mr,
+        owner @{desktop_home}/.config/mpv/{mpv,input}.conf r,
+
+        include if exists <local/usr.bin.mpv.local.gio-edit>
+    }
+
+}
+
+profile usr.bin.kitty.mpv-edit flags=(unconfined) {
 }

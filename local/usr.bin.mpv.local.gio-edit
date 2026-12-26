@@ -1,0 +1,21 @@
+/usr/share/mime/{mime.cache,globs2,magic,aliases,subclasses,icons,generic-icons} r,
+owner @{desktop_home}/.local/share/mime/{mime.cache,globs2,magic,aliases,subclasses,icons,generic-icons} r,
+
+# GIO module directory discovery
+/usr/lib/gio/modules/ r,
+
+# User MIME associations and desktop application indexes
+owner @{desktop_home}/.config/mimeapps.list r,
+owner @{desktop_home}/.local/share/applications/{,mimeinfo.cache} r,
+/usr/share/applications/{,mimeinfo.cache} r,
+
+owner @{desktop_home}/.local/share/applications/Neovim.desktop r,
+
+/usr/lib/gio/modules/giomodule.cache r,
+unix (create) type=stream,
+
+owner @{desktop_run}/bus rw,
+
+/usr/lib/gio-launch-desktop ix,
+
+/usr/bin/kitty Px -> usr.bin.kitty.mpv-edit,

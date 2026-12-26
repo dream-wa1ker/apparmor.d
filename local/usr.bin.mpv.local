@@ -1,0 +1,2 @@
+owner @{desktop_home}/.config/mpv/input.conf w,
+/var/lib/alsa/card0.conf.d/ r,
