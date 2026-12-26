@@ -1,0 +1,49 @@
+# Application resources.
+/usr/share/gwenview/{,**} r,
+
+# KDE plugin discovery.
+/usr/lib/qt6/plugins/kf6/kfileitemaction/ r,
+
+# Qt lock identification.
+/etc/machine-id r,
+
+# Application configuration.
+owner @{desktop_home}/.config/gwenviewrc{,.@{gv_tmp}} rw,
+owner @{desktop_home}/.config/gwenviewrc.lock{,.*} rwk,
+
+# Application state.
+owner @{desktop_home}/.local/state/gwenviewstaterc{,.@{gv_tmp}} rw,
+owner @{desktop_home}/.local/state/gwenviewstaterc.lock{,.*} rwk,
+
+# Qt atomic configuration saves.
+owner "@{desktop_home}/.config/#[0-9]*" rw,
+owner link subset @{desktop_home}/.config/gwenviewrc.@{gv_tmp} -> "@{desktop_home}/.config/#[0-9]*",
+
+# Qt atomic state saves.
+owner "@{desktop_home}/.local/state/#[0-9]*" rw,
+owner link subset @{desktop_home}/.local/state/gwenviewstaterc.@{gv_tmp} -> "@{desktop_home}/.local/state/#[0-9]*",
+
+# Application data and recent folders.
+owner @{desktop_home}/.local/share/gwenview/{,**} rw,
+
+# KIO worker sockets.
+owner "@{desktop_run}/#[0-9]*" rw,
+owner @{desktop_run}/gwenview@{gv_tmp}.*.kioworker.socket rw,
+
+owner link subset @{desktop_run}/gwenview@{gv_tmp}.*.kioworker.socket -> "@{desktop_run}/#[0-9]*",
+
+# Recent folder history and stale lock recovery.
+owner @{desktop_home}/.local/share/gwenview/recentfolders/gvhistory*.lock{,.rmlock*} k,
+
+# Atomic creation and updates of recent folder history.
+owner link subset @{desktop_home}/.local/share/gwenview/recentfolders/gvhistory@{gv_tmp}rc{,.@{gv_tmp}} -> "@{desktop_home}/.local/share/gwenview/recentfolders/#[0-9]*",
+
+# Memory allocation policy discovery.
+/proc/sys/vm/overcommit_memory r,
+
+# KDE notification configuration.
+/usr/share/knotifications6/plasma_workspace.notifyrc r,
+/usr/lib/qt6/plugins/kf6/purpose/ r,
+
+# KDE global configuration locking.
+owner @{desktop_home}/.config/kdeglobals.lock{,.rmlock*} rwk,

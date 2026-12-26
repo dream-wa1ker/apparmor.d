@@ -1,0 +1,11 @@
+# Standard thumbnail cache directories.
+@{thumb_dir} = @{desktop_home}/.cache/thumbnails/{normal,large,x-large,xx-large}
+
+# Eight hexadecimal characters.
+@{thumb_hex8} = [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]
+
+# Standard thumbnail filename.
+@{thumb_png} = @{thumb_hex8}@{thumb_hex8}@{thumb_hex8}@{thumb_hex8}.png
+
+# Qt temporary filename suffix.
+@{thumb_tmp} = [a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z]

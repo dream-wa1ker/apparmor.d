@@ -1,0 +1,11 @@
+# Thumbnail directory permission management.
+owner @{thumb_dir}/ w,
+
+# Cached thumbnails and temporary replacements.
+owner @{thumb_dir}/@{thumb_png}{,.@{thumb_tmp}} rw,
+
+# Anonymous temporary files.
+owner "@{thumb_dir}/#[0-9]*" rw,
+
+# Atomic thumbnail saves.
+owner link subset @{thumb_dir}/@{thumb_png}{,.@{thumb_tmp}} -> "@{thumb_dir}/#[0-9]*",

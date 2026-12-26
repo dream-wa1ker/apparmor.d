@@ -1,0 +1,9 @@
+# Supported image extensions.
+@{gv_image} = [pP][nN][gG]
+@{gv_image} += [jJ][pP]{,[eE]}[gG]
+@{gv_image} += [wW][eE][bB][pP]
+@{gv_image} += [gG][iI][fF]
+@{gv_image} += [aA][vV][iI][fF]
+
+# Qt temporary filename suffix.
+@{gv_tmp} = [a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z]

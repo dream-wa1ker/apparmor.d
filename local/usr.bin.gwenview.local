@@ -1,0 +1,17 @@
+# Home directory discovery.
+owner @{desktop_home}/ r,
+
+# Image directory discovery.
+owner @{desktop_home}/{Pictures,Downloads}/{,**/} r,
+
+# Downloaded images.
+owner @{desktop_home}/Downloads/**.@{gv_image} r,
+
+# Personal images and temporary replacements.
+owner @{desktop_home}/Pictures/**.@{gv_image}{,.@{gv_tmp}} rw,
+
+# Qt anonymous temporary files.
+owner "@{desktop_home}/Pictures/{,**/}#[0-9]*" rw,
+
+# Atomic image saves.
+owner link subset @{desktop_home}/Pictures/**.@{gv_image}{,.@{gv_tmp}} -> "@{desktop_home}/Pictures/{,**/}#[0-9]*",

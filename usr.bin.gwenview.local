@@ -1,0 +1,41 @@
+abi <abi/5.0>,
+include <tunables/global>
+include <tunables/gwenview>
+include <tunables/thumbnails>
+
+
+profile usr.bin.gwenview.local /usr/bin/gwenview flags=(mediate_deleted) {
+
+    # Runtime
+    include <abstractions/base/runtime>
+    include <abstractions/interfaces/system-memory>
+
+    # Desktop
+    include <abstractions/interfaces/unix-stream-client>
+    include <abstractions/interfaces/wayland-client>
+    include <abstractions/interfaces/font-client>
+    include <abstractions/interfaces/mime-client>
+    include <abstractions/interfaces/journal-client>
+    include <abstractions/interfaces/thumbnail-client>
+
+    # Qt and KDE
+    include <abstractions/interfaces/qt6-client>
+    include <abstractions/interfaces/kde-theme>
+    include <abstractions/interfaces/kde-kio>
+    include <abstractions/interfaces/kde-file-dialog>
+
+    # Application
+    /usr/bin/gwenview mr,
+    include <abstractions/applications/gwenview.common>
+
+    # Signals
+    signal (receive) set=(term,kill) peer=unconfined,
+    signal (send,receive) set=(term) peer=usr.bin.gwenview.local,
+
+    # Restrictions
+    include <abstractions/restrictions/desktop-sensitive>
+    include <abstractions/restrictions/no-internet>
+
+    # Personal policy
+    include if exists <local/usr.bin.gwenview.local>
+}
