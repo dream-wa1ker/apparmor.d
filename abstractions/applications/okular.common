@@ -1,0 +1,50 @@
+# Application resources.
+/usr/share/{okular,poppler}/{,**} r,
+/usr/lib/qt6/plugins/okular_generators/ r,
+
+# KDE integration.
+/usr/share/knotifications6/plasma_workspace.notifyrc r,
+/usr/lib/qt6/plugins/kf6/purpose/ r,
+
+# Toolbar configuration.
+owner @{desktop_home}/.local/share/kxmlgui5/okular/shell.rc r,
+owner @{desktop_home}/.local/share/kxmlgui5/okular/part.rc r,
+
+# Application configuration.
+owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}{,.*} rw,
+owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.lock{,.*} k,
+
+# Application state.
+owner @{desktop_home}/.local/state/okularstaterc{,.*} rw,
+owner @{desktop_home}/.local/state/okularstaterc.lock{,.*} k,
+
+# Document metadata and bookmarks.
+owner @{desktop_home}/.local/share/okular/{,**} rw,
+
+# Qt configuration and locking.
+owner @{desktop_home}/.config/QtProject.conf rw,
+owner @{desktop_home}/.config/QtProject.conf.lock{,.*} rwk,
+owner @{desktop_home}/.config/kdeglobals.lock rwk,
+/etc/machine-id r,
+
+# Kernel information.
+/proc/sys/vm/overcommit_memory r,
+/proc/sys/kernel/core_pattern r,
+
+# Qt atomic configuration saves.
+owner "@{desktop_home}/.config/#[0-9]*" rw,
+owner link subset @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "@{desktop_home}/.config/#[0-9]*",
+
+# Qt atomic state saves.
+owner "@{desktop_home}/.local/state/#[0-9]*" rw,
+owner link subset @{desktop_home}/.local/state/okularstaterc.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "@{desktop_home}/.local/state/#[0-9]*",
+
+# Temporary documents.
+owner "/tmp/#[0-9]*" rw,
+owner /tmp/okular.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] rw,
+owner link subset /tmp/okular.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "/tmp/#[0-9]*",
+
+# KIO worker sockets.
+owner "@{desktop_run}/#[0-9]*" rw,
+owner @{desktop_run}/okular[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z].*.kioworker.socket rw,
+owner link subset @{desktop_run}/okular[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z].*.kioworker.socket -> "@{desktop_run}/#[0-9]*",

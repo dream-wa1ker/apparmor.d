@@ -1,0 +1,7 @@
+# System MIME database.
+/usr/share/mime/{,**} r,
+
+# User MIME database.
+owner @{desktop_home}/.local/share/mime/mime.cache r,
+owner @{desktop_home}/.local/share/mime/packages/ r,
+owner @{desktop_home}/.local/share/mime/types r,

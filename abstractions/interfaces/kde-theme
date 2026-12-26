@@ -1,0 +1,13 @@
+# KDE icon and interface resources.
+/usr/share/{icons,kxmlgui5,kxmlgui6}/{,**} r,
+
+# KDE plugin discovery.
+/usr/lib/qt6/plugins/kiconthemes6/iconengines/ r,
+/usr/lib/qt6/plugins/kf6/kwindowsystem/ r,
+
+# Desktop appearance.
+owner @{desktop_home}/.config/kdeglobals r,
+
+# System and user colour schemes.
+/usr/share/color-schemes/{,*.colors} r,
+owner @{desktop_home}/.local/share/color-schemes/{,*.colors} r,

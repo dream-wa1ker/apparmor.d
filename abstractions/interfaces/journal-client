@@ -1,0 +1,7 @@
+# Local datagram socket setup.
+unix (create) type=dgram,
+unix (setopt) type=dgram addr=none,
+unix (getopt) type=dgram addr=none,
+
+# Systemd journal.
+/run/systemd/journal/socket w,

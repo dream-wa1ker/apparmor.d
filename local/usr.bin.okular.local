@@ -1,139 +1,18 @@
-# Qt theme, style, and icon plugin discovery
-/usr/lib/qt6/plugins/{platformthemes,styles,iconengines}/ r,
-/usr/lib/qt6/plugins/kiconthemes6/iconengines/ r,
+# Home directory discovery.
+owner @{desktop_home}/ r,
 
-# KDE appearance settings and Okular's toolbar layout
-owner @{desktop_home}/.config/kdeglobals r,
-owner @{desktop_home}/.local/share/kxmlgui5/okular/shell.rc r,
-
-/usr/lib/qt6/plugins/imageformats/ r,
-/usr/share/color-schemes/{,*.colors} r,
-owner @{desktop_home}/.local/share/color-schemes/{,*.colors} r,
-
-owner @{desktop_home}/.local/share/mime/mime.cache r,
-owner @{desktop_home}/.local/share/mime/packages/ r,
-owner @{desktop_home}/.local/share/kxmlgui5/okular/part.rc r,
-/usr/lib/qt6/plugins/kf6/kwindowsystem/ r,
-
-# Save annotations in owned PDFs under ~/Workspace/{dochub,snu}.
-# but /mnt/shared is not unix permission consistent, not a unix fs;
+# Shared academic documents.
+/mnt/shared/ r,
 /mnt/shared/{dochub,snu}/{,**/} r,
 owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF] rw,
+owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF].part rw,
 
+# Personal documents.
 owner @{desktop_home}/Documents/{,**/} r,
 owner @{desktop_home}/Documents/**.[pP][dD][fF] rw,
-
-owner @{desktop_home}/Downloads/{,**/} r,
-# should not be able to write to downloaded pdfs;
-owner @{desktop_home}/Downloads/**.[pP][dD][fF] r,
-
-# Okular settings, lock files, and temporary save files.
-owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}{,.*} rw,
-
-# Okular's per-user state.
-owner @{desktop_home}/.local/state/okularstaterc{,.*} rw,
-
-# Okular's own document data and bookmarks.
-owner @{desktop_home}/.local/share/okular/{,**} rw,
-
-# Allow Qt to lock Okular's config and clean up stale locks.
-owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.lock{,.*} k,
-
-# Qt reads the machine ID when handling lock files.
-/etc/machine-id r,
-
-# Temporary files reported as ~/.config/#<number>.
-owner "@{desktop_home}/.config/#[0-9]*" rw,
-
-# Let Qt give its unnamed temp file a name during an Okular config save.
-owner link subset @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "@{desktop_home}/.config/#[0-9]*",
-
-# The audit also showed a denied lock on Okular's state file.
-owner @{desktop_home}/.local/state/okularstaterc.lock{,.*} k,
-
-
-# KDE notification configuration.
-/usr/share/knotifications6/plasma_workspace.notifyrc r,
-
-# X11 keyboard composition and locale discovery.
-/usr/share/X11/locale/{compose.dir,locale.alias} r,
-
-# KDE Purpose plugin directory discovery.
-/usr/lib/qt6/plugins/kf6/purpose/ r,
-
-# Kernel memory overcommit information.
-/proc/sys/vm/overcommit_memory r,
-
-# Qt temporary files used during state persistence.
-owner "@{desktop_home}/.local/state/#[0-9]*" rw,
-
-# Anonymous temporary files.
-owner "/tmp/#[0-9]*" rw,
-
-# Local Unix datagram sockets.
-unix (create) type=dgram,
-# Process mount metadata.
-owner @{PROC}/@{pid}/{mounts,mountinfo} r,
-
-/proc/sys/kernel/core_pattern r,
-
-owner @{desktop_run}/bus rw,
-owner @{desktop_home}/.local/share/mime/types r,
-owner "@{desktop_home}/.local/state/#[0-9]*" rw,
-
-owner link subset @{desktop_home}/.local/state/okularstaterc.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "@{desktop_home}/.local/state/#[0-9]*",
-
-unix (setopt) type=dgram addr=none,
-
-/run/systemd/journal/socket w,
-/usr/share/X11/locale/en_US.UTF-8/Compose r,
-
-owner /tmp/okular.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] rw,
-owner "/tmp/#[0-9]*" rw,
-
-owner link subset /tmp/okular.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "/tmp/#[0-9]*",
-
-
-/usr/lib/qt6/plugins/kf6/kio/ r,
-/usr/lib/qt6/plugins/kf6/kio/kio_file.so mr,
-/usr/lib/kf6/kioworker rix,
-
-unix (getopt) type=dgram addr=none,
-
-
-
-owner @{desktop_home}/.config/{user-dirs.dirs,QtProject.conf,baloofilerc} r,
-owner @{desktop_home}/.local/share/user-places.xbel r,
-
-/usr/lib/qt6/plugins/kf6/thumbcreator/ r,
-/usr/share/thumbnailers/{,*.thumbnailer} r,
-/usr/lib/qt6/plugins/kf6/thumbcreator/ r,
-
-owner @{desktop_home}/ r,
-owner @{desktop_home}/.config/trashrc r,
-owner @{desktop_home}/.config/QtProject.conf rw,
-owner @{desktop_home}/.config/kdeglobals.lock rwk,
-
-owner "@{desktop_run}/#[0-9]*" rw,
-
-/etc/fstab r,
-/sys/bus/ r,
-/sys/class/ r,
-
-/sys/bus/usb/devices/ r,
-
-owner @{desktop_run}/okular[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z].*.kioworker.socket rw,
-
-owner link subset @{desktop_run}/okular[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z].*.kioworker.socket -> "@{desktop_run}/#[0-9]*",
-
-owner @{desktop_home}/.config/QtProject.conf.lock{,.*} rwk,
-
-owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF].part rw,
 owner @{desktop_home}/Documents/**.[pP][dD][fF].part rw,
+
+# Downloaded PDFs.
+owner @{desktop_home}/Downloads/{,**/} r,
+owner @{desktop_home}/Downloads/**.[pP][dD][fF] r,
 owner @{desktop_home}/Downloads/**.[pP][dD][fF].part rw,
-
-/mnt/shared/ r,
-
-/mnt/shared/{dochub,snu}/{,**/} r,
-
-signal (send, receive) set=(term) peer=usr.bin.okular.local,

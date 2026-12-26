@@ -1,0 +1,17 @@
+# Desktop directory preferences.
+owner @{desktop_home}/.config/{user-dirs.dirs,QtProject.conf,baloofilerc} r,
+owner @{desktop_home}/.config/trashrc r,
+owner @{desktop_home}/.local/share/user-places.xbel r,
+
+# Thumbnail discovery.
+/usr/lib/qt6/plugins/kf6/thumbcreator/ r,
+/usr/share/thumbnailers/{,*.thumbnailer} r,
+
+# Filesystem discovery.
+owner @{PROC}/@{pid}/{mounts,mountinfo} r,
+/etc/fstab r,
+
+# Device discovery.
+/sys/bus/ r,
+/sys/class/ r,
+/sys/bus/usb/devices/ r,

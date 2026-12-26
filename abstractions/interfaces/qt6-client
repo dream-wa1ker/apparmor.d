@@ -1,0 +1,16 @@
+# Qt6 runtime resources.
+/usr/share/qt6/{,**} r,
+
+# Platform integration.
+/usr/lib/qt6/plugins/platforms/ r,
+/usr/lib/qt6/plugins/wayland-shell-integration/ r,
+
+# Platform themes, styles and icon engines.
+/usr/lib/qt6/plugins/{platformthemes,styles,iconengines}/ r,
+
+# Image format discovery.
+/usr/lib/qt6/plugins/imageformats/ r,
+
+# Keyboard composition.
+/usr/share/X11/locale/{compose.dir,locale.alias} r,
+/usr/share/X11/locale/en_US.UTF-8/Compose r,
