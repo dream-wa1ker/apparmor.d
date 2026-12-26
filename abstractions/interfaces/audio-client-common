@@ -1,0 +1,5 @@
+/usr/share/alsa/{,**} r,
+/etc/alsa/conf.d/{,**} r,
+
+/etc/machine-id r,
+/var/lib/dbus/machine-id r,

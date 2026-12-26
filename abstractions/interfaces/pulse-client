@@ -1,0 +1,8 @@
+/etc/pulse/client.conf r,
+/etc/pulse/client.conf.d/{,**} r,
+
+owner @{desktop_home}/.config/pulse/client.conf r,
+owner @{desktop_home}/.config/pulse/cookie rk,
+
+owner @{desktop_run}/pulse/native rw,
+owner @{desktop_run}/pulse/ rw,
