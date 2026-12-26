@@ -1,0 +1,10 @@
+/etc/fonts/{,**} r,
+/usr/share/{fontconfig,fonts}/{,**} r,
+/var/cache/fontconfig/{,**} r,
+
+owner @{desktop_home}/.config/fontconfig/fonts.conf r,
+owner @{desktop_home}/.cache/fontconfig/{,**} r,
+owner @{desktop_home}/.local/share/fonts/{,**/} r,
+owner @{desktop_home}/.local/share/fonts/**.{ttf,otf,ttc,otc,woff,woff2} r,
+
+deny @{desktop_home}/.local/share/fonts/{,**/}.git{,/,/**} r,

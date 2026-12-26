@@ -1,0 +1,46 @@
+# Qt theme, style, and icon plugin discovery
+/usr/lib/qt6/plugins/{platformthemes,styles,iconengines}/ r,
+/usr/lib/qt6/plugins/kiconthemes6/iconengines/ r,
+
+# KDE appearance settings and Okular's toolbar layout
+owner @{desktop_home}/.config/kdeglobals r,
+owner @{desktop_home}/.local/share/kxmlgui5/okular/shell.rc r,
+
+/usr/lib/qt6/plugins/imageformats/ r,
+/usr/share/color-schemes/{,*.colors} r,
+owner @{desktop_home}/.local/share/color-schemes/{,*.colors} r,
+
+owner @{desktop_home}/.local/share/mime/mime.cache r,
+owner @{desktop_home}/.local/share/mime/packages/ r,
+owner @{desktop_home}/.local/share/kxmlgui5/okular/part.rc r,
+/usr/lib/qt6/plugins/kf6/kwindowsystem/ r,
+
+# Save annotations in owned PDFs under ~/Workspace/{dochub,snu}.
+owner /mnt/shared/{dochub,snu}/**.[pP][dD][fF] rw,
+owner @{desktop_home}/Documents/**.[pP][dD][fF] rw,
+owner @{desktop_home}/Downloads/**.[pP][dD][fF] rw,
+
+
+# Okular settings, lock files, and temporary save files.
+owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}{,.*} rw,
+
+# Okular's per-user state.
+owner @{desktop_home}/.local/state/okularstaterc{,.*} rw,
+
+# Okular's own document data and bookmarks.
+owner @{desktop_home}/.local/share/okular/{,**} rw,
+
+# Allow Qt to lock Okular's config and clean up stale locks.
+owner @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.lock{,.*} k,
+
+# Qt reads the machine ID when handling lock files.
+/etc/machine-id r,
+
+# Temporary files reported as ~/.config/#<number>.
+owner "@{desktop_home}/.config/#[0-9]*" rw,
+
+# Let Qt give its unnamed temp file a name during an Okular config save.
+owner link subset @{desktop_home}/.config/{okularrc,okularpartrc,okular-generator-popplerrc}.[a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z][a-zA-Z] -> "@{desktop_home}/.config/#[0-9]*",
+
+# The audit also showed a denied lock on Okular's state file.
+owner @{desktop_home}/.local/state/okularstaterc.lock{,.*} k,
