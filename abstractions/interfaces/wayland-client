@@ -1,0 +1,2 @@
+owner @{desktop_run}/wayland-[0-9]* rw,
+owner /dev/shm/{wayland-cursor-shared,mpv,mesa-shared}-* rw,

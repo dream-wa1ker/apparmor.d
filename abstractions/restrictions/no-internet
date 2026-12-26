@@ -1,0 +1,2 @@
+audit deny network inet,
+audit deny network inet6,

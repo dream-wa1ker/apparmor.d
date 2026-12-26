@@ -1,0 +1,22 @@
+# Shared libraries and data installed under the Arch system library directory.
+/etc/ld.so.cache r,
+/usr/lib/**.so{,.*} mr,
+/usr/lib/locale/{,**} r,
+/usr/share/locale/{,**} r,
+/usr/share/zoneinfo/{,**} r,
+/etc/localtime r,
+/etc/{passwd,group,nsswitch.conf} r,
+
+/dev/null rw,
+/dev/zero rw,
+/dev/{random,urandom} r,
+
+/proc/sys/kernel/{osrelease,version,random/boot_id} r,
+owner /proc/[0-9]*/{auxv,cmdline,maps,stat,status} r,
+owner /proc/[0-9]*/comm rw,
+owner /proc/[0-9]*/task/[0-9]*/comm rw,
+/sys/devices/system/cpu/{possible,online} r,
+
+# glibc character conversion configuration
+/usr/lib/gconv/gconv-modules{,.cache} r,
+/usr/lib/gconv/gconv-modules.d/{,*.conf} r,

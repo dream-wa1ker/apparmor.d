@@ -1,0 +1,3 @@
+/dev/tty rw,
+owner /dev/pts/[0-9]* rw,
+signal (receive) set=(hup,int,quit,term,kill,stop,cont,tstp,winch,ttin,ttou) peer=unconfined,

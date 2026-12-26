@@ -1,0 +1,13 @@
+/usr/bin/mpv mr,
+/etc/mpv/{,**} r,
+/usr/share/mpv/{,**} r,
+
+owner @{desktop_home}/.config/mpv/ r,
+owner @{desktop_home}/.config/mpv/{mpv,input}.conf r,
+owner @{desktop_home}/.config/{user-dirs.dirs,user-dirs.locale} r,
+
+owner @{desktop_home}/{Videos,Music,Pictures}/{,**} r,
+owner @{desktop_home}/Pictures/mpv/{,**} w,
+
+# Preserve application storage without allowing execution or executable mapping.
+owner @{desktop_home}/{.cache,.local/share,.local/state}/mpv/{,**} rw,

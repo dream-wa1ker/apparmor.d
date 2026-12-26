@@ -1,0 +1,2 @@
+@{desktop_home} = /home/rev
+@{desktop_run} = /run/user/1000

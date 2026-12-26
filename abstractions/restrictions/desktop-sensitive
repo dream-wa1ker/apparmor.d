@@ -1,0 +1,22 @@
+audit deny @{desktop_home}/{.ssh,.gnupg,.aws,.azure,.kube,.password-store,Private,.zen,.mozilla}{,/,/**} rwklmx,
+audit deny @{desktop_home}/{.git-credentials,.netrc,.npmrc,.pypirc,.docker/config.json,.config/containers/auth.json} rwklmx,
+audit deny @{desktop_home}/.config/{gh,gcloud,git/credentials,fish,hypr,niri,noctalia}{,/,/**} rwklmx,
+audit deny @{desktop_home}/{.config,.cache,.local/share,.local/state}/{zen,mozilla,firefox,chromium,google-chrome,BraveSoftware,vivaldi,opera}{,/,/**} rwklmx,
+audit deny @{desktop_home}/.local/share/keyrings/{,**} rwklmx,
+
+audit deny @{desktop_home}/.config/{autostart,systemd/user,environment.d}/{,**} wkl,
+audit deny @{desktop_home}/.local/{bin,share/systemd/user,share/dbus-1/services,share/applications}/{,**} wkl,
+audit deny @{desktop_home}/{.bash*,.zsh*,.profile,.pam_environment} wkl,
+
+audit deny @{desktop_run}/{docker.sock,podman/podman.sock,gnupg/S.gpg-agent*} rw,
+audit deny /run/{docker.sock,podman/podman.sock,containerd/containerd.sock} rw,
+audit deny /proc/[0-9]*/{mem,environ} rw,
+audit deny /proc/[0-9]*/task/[0-9]*/mem rw,
+audit deny ptrace (read, trace),
+
+audit deny capability sys_admin sys_module sys_rawio sys_boot,
+audit deny /proc/sys/{,**} w,
+audit deny /sys/kernel/{,**} w,
+audit deny /dev/{mem,kmem,port} rw,
+audit deny /sys/devices/virtual/dmi/id/{product_serial,product_uuid,board_serial,chassis_serial} r,
+audit deny /sys/firmware/dmi/tables/{,**} r,

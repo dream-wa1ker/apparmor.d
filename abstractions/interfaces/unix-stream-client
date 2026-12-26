@@ -1,0 +1,2 @@
+# Stream socket setup. Filesystem socket access is granted separately by path.
+unix (create, getattr, getopt, setopt, shutdown) type=stream,
