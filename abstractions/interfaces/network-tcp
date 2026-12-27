@@ -1,0 +1,3 @@
+# IPv4 and IPv6 TCP sockets.
+network inet tcp,
+network inet6 tcp,

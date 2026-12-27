@@ -1,0 +1,8 @@
+# Local hostname and resolver configuration.
+/etc/{hosts,host.conf,gai.conf,resolv.conf} r,
+
+# systemd-resolved stub resolver.
+/run/systemd/resolve/stub-resolv.conf r,
+
+# systemd-resolved local IPC.
+/run/systemd/resolve/io.systemd.Resolve rw,

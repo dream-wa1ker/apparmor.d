@@ -1,0 +1,23 @@
+# Qt network and database plugin discovery.
+/usr/lib/qt6/plugins/{tls,networkinformation,sqldrivers}/ r,
+
+# Machine identification for Qt locking.
+/etc/machine-id r,
+
+# Application configuration and instance locks.
+owner @{desktop_home}/.config/qBittorrent/{,**} rwk,
+
+# Torrent metadata, resume data and logs.
+owner @{desktop_home}/.local/share/qBittorrent/{,**} rwk,
+
+# Application cache.
+owner @{desktop_home}/.cache/qBittorrent/{,**} rwk,
+
+# Atomic configuration saves.
+owner link subset @{desktop_home}/.config/qBittorrent/** -> "@{desktop_home}/.config/qBittorrent/{,**/}#[0-9]*",
+
+# Atomic application data saves.
+owner link subset @{desktop_home}/.local/share/qBittorrent/** -> "@{desktop_home}/.local/share/qBittorrent/{,**/}#[0-9]*",
+
+# Local single-instance communication.
+unix (listen, accept) type=stream,

@@ -1,0 +1,11 @@
+# Approved torrent metadata directory.
+owner @{desktop_home}/Downloads/Torrentable/{,**/} r,
+
+# Read approved torrent files.
+owner @{desktop_home}/Downloads/Torrentable/**.[tT][oO][rR][rR][eE][nN][tT] r,
+
+# Dedicated download storage.
+owner @{desktop_home}/Downloads/Torrents/{,**} rwk,
+
+# Prevent downloaded torrent files from becoming new inputs.
+audit deny @{desktop_home}/Downloads/Torrents/**.[tT][oO][rR][rR][eE][nN][tT] rwkl,

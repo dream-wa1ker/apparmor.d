@@ -1,0 +1,41 @@
+abi <abi/5.0>,
+include <tunables/global>
+
+profile usr.bin.qbittorrent /usr/bin/qbittorrent flags=(mediate_deleted) {
+
+    # Runtime
+    include <abstractions/base/runtime>
+    include <abstractions/interfaces/system-memory>
+
+    # Desktop
+    include <abstractions/interfaces/unix-stream-client>
+    include <abstractions/interfaces/wayland-client>
+    include <abstractions/interfaces/font-client>
+    include <abstractions/interfaces/mime-client>
+    include <abstractions/interfaces/journal-client>
+
+    # Qt and KDE
+    include <abstractions/interfaces/qt6-client>
+    include <abstractions/interfaces/kde-theme>
+    include <abstractions/interfaces/kde-file-dialog>
+
+    # Networking
+    include <abstractions/interfaces/network-tcp>
+    include <abstractions/interfaces/network-udp>
+    include <abstractions/interfaces/dns-client>
+    include <abstractions/interfaces/tls-client>
+
+    # Application
+    /usr/bin/qbittorrent mr,
+    include <abstractions/applications/qbittorrent.common>
+
+    # Signals
+    signal (receive) set=(int,term,kill) peer=unconfined,
+    signal (send,receive) peer=usr.bin.qbittorrent,
+
+    # Restrictions
+    include <abstractions/restrictions/desktop-sensitive>
+
+    # Personal policy
+    include if exists <local/usr.bin.qbittorrent>
+}

@@ -1,0 +1,3 @@
+# IPv4 and IPv6 UDP sockets.
+network inet udp,
+network inet6 udp,

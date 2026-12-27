@@ -13,6 +13,7 @@ profile usr.bin.mpv.local /usr/bin/mpv flags=(mediate_deleted) {
     include <abstractions/applications/mpv.common>
     include <abstractions/restrictions/desktop-sensitive>
     include <abstractions/restrictions/no-internet>
+    include <abstractions/restrictions/no-qbittorrent>
 
     include if exists <local/usr.bin.mpv.local>
 

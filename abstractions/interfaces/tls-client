@@ -1,0 +1,5 @@
+# OpenSSL configuration.
+/etc/ssl/openssl.cnf r,
+
+# System certificate authority bundle.
+/etc/ca-certificates/extracted/tls-ca-bundle.pem r,

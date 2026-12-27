@@ -37,6 +37,7 @@ profile usr.bin.okular.local /usr/bin/okular flags=(mediate_deleted) {
     include <abstractions/restrictions/desktop-sensitive>
     include <abstractions/restrictions/no-internet>
     include <abstractions/restrictions/okular-generators>
+    include <abstractions/restrictions/no-qbittorrent>
 
     # Personal policy
     include if exists <local/usr.bin.okular.local>

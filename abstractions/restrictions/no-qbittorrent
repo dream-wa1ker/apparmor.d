@@ -1,0 +1,8 @@
+# Prevent direct qBittorrent execution.
+audit deny /usr/bin/qbittorrent x,
+
+# Protect qBittorrent configuration and local IPC.
+audit deny @{desktop_home}/.config/qBittorrent/{,**} rwkl,
+
+# Protect approved torrent intake.
+audit deny @{desktop_home}/Downloads/Torrentable/{,**} wkl,

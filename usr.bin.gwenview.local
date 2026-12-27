@@ -36,6 +36,7 @@ profile usr.bin.gwenview.local /usr/bin/gwenview flags=(mediate_deleted) {
     include <abstractions/restrictions/desktop-sensitive>
     include <abstractions/restrictions/no-internet>
     include <abstractions/restrictions/gwenview-decoders>
+    include <abstractions/restrictions/no-qbittorrent>
 
     # Personal policy
     include if exists <local/usr.bin.gwenview.local>
